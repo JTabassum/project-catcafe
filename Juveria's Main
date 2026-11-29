@@ -1,23 +1,24 @@
 WITH TKINTER
 
 import tkinter as tk
-from cyc_tkinter import create
-from clothes_tkinter import clothes
-from display_tkinter import display
+from cyc_m3 import create
+from clothes_m3 import clothes
+from display_m3 import display
 
 root = tk.Tk()
 root.title("Main")
-root.geometry("280x343")
+root.geometry("300x400")
 
 def show(animal, character_name):
     def show_outfit(outfit):
         display(root, animal, character_name, outfit)
 
-    clothes(root, show_outfit)
+    clothes(root, show_outfit, animal, "Hoodie")
 
 create(root, show)
 
 root.mainloop()
+
 
 
 ------------
