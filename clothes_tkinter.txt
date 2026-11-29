@@ -1,62 +1,79 @@
+
 import tkinter as tk
 
-def clothes(root, on_outfit_ready):
+def clothes(root, show_outfit, animal, top="Hoodie"):
     root.title("Choose Your Clothes!")
-    root.geometry("280x343")
+    root.geometry("300x400")
 
-    selected = {"top": None, "bottom": None}
-    label = tk.Label(root, text="Choose your Top: ", font=("Times New Roman", 15))
+    tops = ["Hoodie", "Apron", "T-Shirt"]
+    top = top.split(" and ", 1)[0]
 
-    def sure_ag():
-        label.config(text="Are you sure?")
-        hoodie_button.grid_remove()
-        shirt_button.grid_remove()
-        apron_button.grid_remove()
-        yes_to_bot.grid(row=2, column=0)
-        no_to_bot.grid(row=2, column=1)
-        jeans_button.grid_remove()
-        shorts_button.grid_remove()
-        skirt_button.grid_remove()
+    selected = {"top": top}
+    history = []
+    
+    top_index = [tops.index(top)]
 
-    def select_bottom(item):
-        selected["bottom"] = item
-        sure_ag()
+    clothes_files = {
+        ("Calico", "Hoodie"): "cal_in_hoodie.png",
+        ("Calico", "Apron"): "cal_in_apron.png",
+        ("Calico", "T-Shirt"): "cal_in_t.png",
+        ("Siamese", "Hoodie"): "sia_in_hoodie.png",
+        ("Siamese", "Apron"): "sia_in_apron.png",
+        ("Siamese", "T-Shirt"): "sia_in_t.png",
+        ("Ginger", "Hoodie"): "ginger_in_hoodie.png",
+        ("Ginger", "Apron"): "ginger_in_apron.png",
+        ("Ginger", "T-Shirt"): "ginger_in_t.png",
+    }
+    cats = {
+            ("Calico"): "cal.png",
+            ("Siamese"): "sia.png",
+            ("Ginger"): "ginger.png",
+        }
+    
+    photo = tk.PhotoImage(file=cats[(animal)])
+    
+    label = tk.Label(root, text="Choose Your Outfit!", font=("Times New Roman", 15))
+    label.grid(row=0, column=0, columnspan=3, pady=10)
+    
+    clothes_label = tk.Label(root, text=top, font=("Times New Roman", 15))
+    clothes_label.grid(row=1, column=0, columnspan=3)
+    
+    character = tk.Label(root, image=photo)
+    setattr(character, "image", photo)
+    character.grid(row=2, column=1)
+    
+    def update():
+        photo = tk.PhotoImage(file=clothes_files[(animal, tops[top_index[0]])])
+        character.configure(image=photo)
+        current_top = tops[top_index[0]]
+        new_photo = tk.PhotoImage(file=clothes_files[(animal, current_top)])
+        character.configure(image=new_photo)
+        setattr(character, "image", new_photo)
+        clothes_label.config(text=current_top)
 
-    jeans_button = tk.Button(root, text="Jeans", command=lambda: select_bottom("Jeans"))
-    shorts_button = tk.Button(root, text="Shorts", command=lambda: select_bottom("Shorts"))
-    skirt_button = tk.Button(root, text="Skirt", command=lambda: select_bottom("Skirt"))
+    def previous():
+        history.append(tops[top_index[0]])
+        top_index[0] = (top_index[0] - 1) % len(tops)
+        update()
 
-    def choose_bot():
-        label.config(text="Choose your Bottoms: ")
-        hoodie_button.grid_remove()
-        shirt_button.grid_remove()
-        apron_button.grid_remove()
-        yes_to_bot.grid_remove()
-        no_to_bot.grid_remove()
-        jeans_button.grid(row=2, column=0)
-        shorts_button.grid(row=2, column=1)
-        skirt_button.grid(row=2, column=2)
+    def next():
+        history.append(tops[top_index[0]])
+        top_index[0] = (top_index[0] + 1) % len(tops)
+        update()
 
-    def select_top(item):
-        selected["top"] = item
-        choose_bot()
 
     def finish_outfit():
-        label.grid_remove()
-        yes_to_bot.grid_remove()
-        no_to_bot.grid_remove()
-        jeans_button.grid_remove()
-        shorts_button.grid_remove()
-        skirt_button.grid_remove()
-        on_outfit_ready(f"{selected['top']} and {selected['bottom']}")
+        left_button.grid_remove()
+        right_button.grid_remove()
+        done_button.grid_remove()
+        selected["top"] = tops[top_index[0]]
+        show_outfit(selected["top"])
 
-    hoodie_button = tk.Button(root, text="Hoodie", command=lambda: select_top("Hoodie"))
-    apron_button = tk.Button(root, text="Apron", command=lambda: select_top("Apron"))
-    shirt_button = tk.Button(root, text="T-Shirt", command=lambda: select_top("T-Shirt"))
-    yes_to_bot = tk.Button(root, text="Yes", command=finish_outfit) #bottoms
-    no_to_bot = tk.Button(root, text="No", command=choose_bot) #bottoms
+    left_button = tk.Button(root, text="←", command=previous)
+    right_button = tk.Button(root, text="→", command=next)
+    done_button = tk.Button(root, text="Done", command=finish_outfit)
 
-    label.grid(row=0, column=0, columnspan=3, pady=10)
-    hoodie_button.grid(row=2, column=0)
-    apron_button.grid(row=2, column=1)
-    shirt_button.grid(row=2, column=2)
+    left_button.grid(row=2, column=0)
+    right_button.grid(row=2, column=2)
+
+
