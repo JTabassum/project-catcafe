@@ -1,177 +1,271 @@
-import argparse
-print("Welcome to the Cat Baker Adventure Game!")
+import os
+import tkinter as tk
 
-#step 1: Customize your cat
-print("Before we start, customize your cat!")
 
-fur_color = input("What is your cat's fur color? (black/white/ginger) ")
-
-if fur_color not in ["black", "white", "ginger"]:
-    print("Invalid fur color. defaulting to ginger.")
-    fur_color = "ginger"
-elif fur_color == "black":
-    print("Your cat is a sleek black cat!")
-elif fur_color == "white":
-    print("Your cat is a fluffy white cat!")
-elif fur_color == "ginger":
-    print("Your cat is a vibrant ginger cat!")
-
-eye_color = input("What is your cat's eye color? (blue/purple/pink) ")
-
-if eye_color not in ["blue", "purple", "pink"]:
-    print("Invalid eye color. defaulting to pink.")
-    eye_color = "pink"
-elif eye_color == "blue":
-    print("Your cat has beautiful blue eyes!")
-elif eye_color == "purple":
-    print("Your cat has stunning purple eyes!")
-elif eye_color == "pink":
-    print("Your cat has charming pink eyes!")
-# Story part of the Cat Bakery game.
 # Decisions are always in this order: 1 = brave, 2 = smart, 3 = peaceful.
 
-def ask(first, second, third):
-    """Show the 3 decisions and return the player's choice as "1", "2" or "3"."""
-    print()
-    print(f"1. (Brave)    {first}")
-    print(f"2. (Smart)    {second}")
-    print(f"3. (Peaceful) {third}")
-    choice = input("What will you do? (1, 2 or 3): ")
-    if choice != "1" and choice != "2" and choice != "3":
-        print("Please type 1, 2 or 3.")
-        return ask(first, second, third)  # asks again
-    return choice
+
+CHECKPOINT_FILE = "checkpoint.txt"
+
+# Information about the current game
+game = {"name": "", "choices": ""}
+
+# Parts of the window (they are created in setup_window)
+window = None
+text_label = None
+button_frame = None
 
 
-def play_bakery(name):
-    print()
-    print(f"My name is {name} and it's my first day in the bakery!")
+#WINDOW HELPERS
 
-    print()
-    print("Ring ring... ring ring...")
-    input("Press Enter to answer the phone.")
+def setup_window():
+    global window, text_label, button_frame
+    window = tk.Tk()
+    window.title("THE CAT CAFE")
+    window.geometry("540x360")
+    text_label = tk.Label(window, text="", wraplength=490, font=("Arial", 14), justify="left")
+    text_label.pack(padx=20, pady=20)
+    button_frame = tk.Frame(window)
+    button_frame.pack(padx=20, fill="x")
 
-    print()
-    print(f"Princess: Hello, {name}! I need a cake delivered to the castle.")
 
-    choice = ask("Say 'I'll deliver it right now, no matter what!'",
-                 "Check the map and pack the cake safely first.",
-                 "Politely ask the princess to wait while you bake it fresh.")
+def show_text(message):
+    text_label.config(text=message)
+
+
+def clear_buttons():
+    for widget in button_frame.winfo_children():
+        widget.destroy()
+
+
+def add_button(label, command):
+    tk.Button(button_frame, text=label, font=("Arial", 12), wraplength=470,
+              command=command).pack(fill="x", pady=3)
+
+
+def show_lines(lines, then):
+    # Shows one line at a time. Each click on Continue calls this function again
+    # with one line less (recursion). When no lines are left, it calls then().
+    clear_buttons()
+    if len(lines) == 0:
+        then()
+        return
+    show_text(lines[0])
+    add_button("Continue", lambda: show_lines(lines[1:], then))
+
+
+def ask(first, second, third, then):
+    # Three buttons in a fixed order. then() receives "1", "2" or "3".
+    clear_buttons()
+    add_button(f"Brave: {first}", lambda: then("1"))
+    add_button(f"Smart: {second}", lambda: then("2"))
+    add_button(f"Peaceful: {third}", lambda: then("3"))
+
+
+#CHECKPOINT FILE
+
+def save_checkpoint(next_part):
+    with open(CHECKPOINT_FILE, "w") as f:
+        f.write(f"{next_part}\n{game['choices']}\n")
+
+
+def read_checkpoint():
+    # Returns [next_part, choices], or an empty list if there is no usable save.
+    if not os.path.exists(CHECKPOINT_FILE):
+        return []
+    with open(CHECKPOINT_FILE, "r") as f:
+        lines = f.read().split("\n")
+    if len(lines) < 2 or lines[0] not in ["2", "3", "4", "5"]:
+        return []
+    return lines
+
+
+# THE BAKERY
+def play_bakery():
+    name = game["name"]
+    show_lines([f"My name is {name} and it's my first day in the bakery!",
+                "Ring ring... ring ring...",
+                f"Princess: Hello, {name} I need a cake delivered to the castle immediately!"],
+               bakery_choice)
+
+
+def bakery_choice():
+    ask("Say 'I'll make sure you get your cake on time!'",
+        "Check the map to ensure the cake will be delivered safely.",
+        "Ask the princess to wait as the cake is not yet ready.",
+        bakery_result)
+
+
+def bakery_result(choice):
+    game["choices"] = game["choices"] + choice
+    save_checkpoint(2)
     if choice == "1":
-        print("The princess cheers for your courage.")
+        reaction = "The princess says she can't wait to see you."
     elif choice == "2":
-        print("You study the map and plan the safest road.")
+        reaction = "You study the map and make sure all your supplies are packed."
     else:
-        print("The princess smiles and says she will wait for the fresh cake.")
+        reaction = "The princess says she will wait for the fresh cake as long as it doesn't take too long."
+    show_lines([reaction,
+                f"{game['name']} packs the cake and starts their adventure!",
+                "Checkpoint 1 saved."],
+               play_bubble_forest)
 
-    print(f"{name} packs the cake and runs to the castle!")
-    return choice
-
+# LEVEL 1 
 
 def play_bubble_forest():
-    print()
-    print("Level 1: The Bubble Forest")
-    print("In order to succeed in this quest and earn the maximum amount of coins you must avoid the bubbles at all costs.")
+    show_lines(["Level 1: The Bubble Forest",
+                "In order to succeed in this quest and earn the maximum amount of coins you must avoid the bubbles at all costs."],
+               bubble_forest_choice)
 
-    choice = ask("Run straight through the bubbles!",
-                 "Look for a hidden path around the bubbles.",
-                 "Sit quietly and wait for the bubbles to float away.")
+
+def bubble_forest_choice():
+    ask("Run straight through the bubbles!",
+        "Manouver around the bubbles to avoid them.",
+        "Sit quietly and wait for the bubbles to float away.",
+        bubble_forest_result)
+
+
+def bubble_forest_result(choice):
+    game["choices"] = game["choices"] + choice
+    save_checkpoint(3)
     if choice == "1":
-        print("Pop! Pop! Pop! You burst through the bubbles. It was scary, but you made it!")
+        reaction = "You wallk through the bubbles and lose some of your coins."
     elif choice == "2":
-        print("You spot a narrow path behind the trees and tiptoe around every bubble.")
+        reaction = "You manouver around the bubbles gaining the most coins."
     else:
-        print("You wait calmly. One by one the bubbles drift away and the way is clear.")
-    return choice
+        reaction = "You look for the safest path but lose some coins along the way."
+    show_lines([reaction, "Checkpoint 2 saved."], play_underwater)
 
+
+# LEVEL 2 
 
 def play_underwater():
-    print()
-    print("[Level 2: Underwater - the scoring level goes here]")
+    # Level 2 is the scoring code. It has no story decision.
+    show_lines(["Level 2: Underwater", "[the scoring level goes here]"], underwater_done)
 
+
+def underwater_done():
+    save_checkpoint(4)
+    show_lines(["Checkpoint 3 saved."], play_final_boss)
+
+
+# LEVEL 3 
 
 def play_final_boss():
-    print()
-    print("Level 3: The final boss")
-    print("In order to succeed in this quest and earn the maximum amount of coins you must defeat the final boss and save the princess.")
+    show_lines(["Level 3: The final boss",
+                "In order to succeed in this quest and earn the maximum amount of coins you must defeat the final boss and save the princess."],
+               final_boss_choice)
 
-    choice = ask("Charge at the boss and fight!",
-                 "Trick the boss into walking into its own trap.",
-                 "Offer the boss a slice of cake and talk it out.")
+
+def final_boss_choice():
+    ask("Charge at the boss and fight!",
+        "Trick the boss into walking into its own trap.",
+        "Run away and hide from the boss.",
+        final_boss_result)
+
+
+def final_boss_result(choice):
+    game["choices"] = game["choices"] + choice
+    save_checkpoint(5)
     if choice == "1":
-        print("You leap at the boss with your claws out!")
+        reaction = "You leap at the boss with your claws out!"
     elif choice == "2":
-        print("You lay a trap with a trail of cake crumbs. The boss walks right into it!")
+        reaction = "You lay a trap with a trail of cake crumbs. The boss walks right into it!"
     else:
-        print("The boss was only hungry. It happily eats the cake and puts down its sword.")
-    return choice
+        reaction = "You hide behind a rock and wait for the boss to lose its guard."
+    show_lines([reaction], show_ending)
 
 
-def save_checkpoint(part, choices):
-    # Tells the player how to continue from this point later.
-    print()
-    print(f"*** Checkpoint {part} reached! ***")
-    print("To continue from here later, run:")
-    print(f"python cat_bakery_game.py --checkpoint {part + 1} --choices {choices}")
-    input("Press Enter to keep playing...")
+# THE ENDING 
 
-
-def show_ending(choices):
+def show_ending():
     # Count how often each type of decision was chosen
+    choices = game["choices"]
     brave = choices.count("1")
     smart = choices.count("2")
     peaceful = choices.count("3")
 
-    print()
-    print(f"Your choices: Brave = {brave}, Smart = {smart}, Peaceful = {peaceful}")
-    print()
-
     if brave >= 2:
-        print("ENDING: The Fearless Hero")
-        print("The whole kingdom cheers for the cat who never backed down. The princess makes you captain of the royal guard!")
+        ending = ("ENDING: The Fearless Hero\n"
+                  "The whole kingdom cheers for the cat who never backed down. The princess makes you captain of the royal guard!")
     elif smart >= 2:
-        print("ENDING: The Clever Baker")
-        print("The princess is amazed by your clever plans. She asks you to be the royal advisor, and to bake for the castle every day!")
+        ending = ("ENDING: The Clever Baker\n"
+                  "The princess is amazed by your clever plans. She asks you to be the royal advisor, and to bake for the castle every day!")
     elif peaceful >= 2:
-        print("ENDING: The Kind Friend")
-        print("Everyone in the kingdom becomes your friend. The princess invites you to a tea party in your honour!")
+        ending = ("ENDING: The Kind Friend\n"
+                  "You were kind and gentle, the princess gives you a medal for your kindness.")
     else:
-        print("ENDING: The Perfect Balance")
-        print("You were brave, smart and kind. The princess opens the Whisker & Whisk Bakery's second shop, right inside the castle!")
+        ending = ("ENDING: The Perfect Balance\n"
+                  "You were brave, smart and kind. The princess opens the Whisker & Whisk Bakery's second shop, right inside the castle!")
 
-    print()
-    print("THE END")
+    # The game is finished, so the saved checkpoint is not needed any more
+    if os.path.exists(CHECKPOINT_FILE):
+        os.remove(CHECKPOINT_FILE)
+
+    clear_buttons()
+    show_text(f"Your choices: Brave = {brave}, Smart = {smart}, Peaceful = {peaceful}\n\n{ending}\n\nTHE END")
+    add_button("Quit", window.destroy)
+
+
+# STARTING THE GAME 
+
+def start_story(name):
+    name = name.strip()
+    if name == "":
+        name = "Mochi"
+    game["name"] = name
+    game["choices"] = ""
+    play_bakery()
+
+
+def ask_name():
+    clear_buttons()
+    show_text("What is your cat's name?")
+    name_box = tk.Entry(button_frame, font=("Arial", 14))
+    name_box.pack(fill="x", pady=5)
+    add_button("Start", lambda: start_story(name_box.get()))
+    name_box.focus()
+
+
+def new_game():
+    # If the character code already gave us the name, do not ask again
+    if game["name"] == "":
+        ask_name()
+    else:
+        start_story(game["name"])
+
+
+def continue_game():
+    saved = read_checkpoint()
+    game["choices"] = saved[1]
+    part = int(saved[0])
+    if part == 2:
+        play_bubble_forest()
+    elif part == 3:
+        play_underwater()
+    elif part == 4:
+        play_final_boss()
+    else:
+        show_ending()
+
+
+def begin():
+    if len(read_checkpoint()) > 0:
+        clear_buttons()
+        show_text("Welcome back! Do you want to continue your saved game?")
+        add_button("Continue saved game", continue_game)
+        add_button("Start a new game", new_game)
+    else:
+        new_game()
 
 
 def main(name=None):
-    parser = argparse.ArgumentParser(description="Cat Bakery Adventure")
-    parser.add_argument("--checkpoint", type=int, default=1, help="part to start from (1 to 4)")
-    parser.add_argument("--choices", default="", help="choices made so far, for example 13")
-    args = parser.parse_args()
-
-    # Each digit in choices is one past decision: 1 = brave, 2 = smart, 3 = peaceful
-    choices = args.choices
-
-    if args.checkpoint <= 1:
-        if name is None:
-            name = input("What is your cat's name? ").strip()
-            if name == "":
-                name = "Mochi"
-        choices = choices + play_bakery(name)
-        save_checkpoint(1, choices)
-
-    if args.checkpoint <= 2:
-        choices = choices + play_bubble_forest()
-        save_checkpoint(2, choices)
-
-    if args.checkpoint <= 3:
-        play_underwater()
-        save_checkpoint(3, choices)
-
-    if args.checkpoint <= 4:
-        choices = choices + play_final_boss()
-
-    show_ending(choices)
+    # name can be passed in if the character code already asked for it
+    setup_window()
+    if name is not None:
+        game["name"] = name
+    begin()
+    window.mainloop()
 
 
 if __name__ == "__main__":
