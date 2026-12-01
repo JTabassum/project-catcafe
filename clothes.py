@@ -43,8 +43,6 @@ def clothes(root, show_outfit, animal, top="Hoodie"):
     character.grid(row=2, column=1)
     
     def update():
-        photo = tk.PhotoImage(file=clothes_files[(animal, tops[top_index[0]])])
-        character.configure(image=photo)
         current_top = tops[top_index[0]]
         new_photo = tk.PhotoImage(file=clothes_files[(animal, current_top)])
         character.configure(image=new_photo)
@@ -66,6 +64,9 @@ def clothes(root, show_outfit, animal, top="Hoodie"):
         left_button.grid_remove()
         right_button.grid_remove()
         done_button.grid_remove()
+        character.grid_remove()  # ADD THIS
+        clothes_label.grid_remove()  # ADD THIS
+        label.grid_remove()  # ADD THIS
         selected["top"] = tops[top_index[0]]
         show_outfit(selected["top"])
 
