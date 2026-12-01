@@ -64,9 +64,9 @@ def clothes(root, show_outfit, animal, top="Hoodie"):
         left_button.grid_remove()
         right_button.grid_remove()
         done_button.grid_remove()
-        character.grid_remove()  # ADD THIS
-        clothes_label.grid_remove()  # ADD THIS
-        label.grid_remove()  # ADD THIS
+        character.grid_remove()  
+        clothes_label.grid_remove()  
+        label.grid_remove() 
         selected["top"] = tops[top_index[0]]
         show_outfit(selected["top"])
 
