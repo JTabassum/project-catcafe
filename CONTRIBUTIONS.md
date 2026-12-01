@@ -76,9 +76,9 @@ Worked example:
 
 ## Milestone 3 - Final Product (Units 04-05)
 
-| Student | Data structure | Algorithm strategy | Sockets | Concurrency |
-|---------|----------------|--------------------|---------|-------------|
-| <name>  |                |                    |         |             |
+| Student | Data structure | Algorithm strategy |   Sockets   | Concurrency |
+|---------|----------------|--------------------|-------------|-------------|
+| Juveria |     1b102d     |      1b102d        |   ea43403   |   ea43403   |
 | <name>  |                |                    |         |             |
 | <name>  |                |                    |         |             |
 | <name>  |                |                    |         |             |
