@@ -3,6 +3,11 @@ from chooseyourcharacter import create
 from clothes import clothes
 from display import display
 from generator import generator
+from server_juveria import start_server
+import threading
+
+server_thread = threading.Thread(target=start_server, daemon=True)
+server_thread.start()
 
 root = tk.Tk()
 root.title("Main")
