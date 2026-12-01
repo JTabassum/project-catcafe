@@ -56,8 +56,8 @@ Worked example:
 
 | Student | Planning | Control flow | Collections | Functions |
 |---------|----------|--------------|-------------|-----------|
-| Juveria | d5b3233  |    1e88c44   |   917ba2d   |  032ccff  |
-| Kithusha| 3473d45  |   e7ecb5f    |   e7ecb5f   |  e7ecb5f  |
+| Juveria |d5b3233   |  1e88c44     |   917ba2d   |  032ccff  |
+|Kithusha | 3473d45  |  e7ecb5f     |  e7ecb5f    |  e7ecb5f  |
 | <name>  |          |              |             |           |
 | <name>  |          |              |             |           |
 | <name>  |          |              |             |           |
@@ -66,20 +66,20 @@ Worked example:
 
 ## Milestone 2 - Practical Application (Unit 03)
 
-| Student |    OOP     |   File I/O      |    Recursion    | Command-line args | Interface (TUI/GUI) |
-|---------|------------|-----------------|-----------------|-------------------|---------------------|
-| Juveria |  0b8b4db   |     0b8b4db     |    0b8b4db      |        0b8b4db    |       0b8b4db       |
-| <name>  |     |          |           |                   |                     |
-| <name>  |     |          |           |                   |                     |
-| <name>  |     |          |           |                   |                     |
-| <name>  |     |          |           |                   |                     |
+| Student | OOP   | File I/O | Recursion | Command-line args | Interface (TUI/GUI) |
+|---------|-----  |----------|-----------|-------------------|---------------------|
+|Juveria  |0b8b4db|0b8b4db   | 0b8b4db   |  0b8b4db          | 0b8b4db             |
+|Kithusha |4e1da30|4e1da30   |4e1da30    |   4e1da30         |  4e1da30            |
+| <name>  |       |          |           |                   |                     |
+| <name>  |       |          |           |                   |                     |
+| <name>  |       |          |           |                   |                     |
 
 ## Milestone 3 - Final Product (Units 04-05)
 
-| Student | Data structure | Algorithm strategy |   Sockets   | Concurrency |
-|---------|----------------|--------------------|-------------|-------------|
-| Juveria |     1b102d     |      1b102d        |   ea43403   |   ea43403   |
-| <name>  |                |                    |         |             |
+| Student | Data structure | Algorithm strategy | Sockets | Concurrency |
+|---------|----------------|--------------------|---------|-------------|
+| Juveria |   1b102d       |    1b102d          |  ea43403| ea43403     |
+| Kithusha|  b38a4b3       |    b38a4b3         | b38a4b3 |  b38a4b3    |
 | <name>  |                |                    |         |             |
 | <name>  |                |                    |         |             |
 | <name>  |                |                    |         |             |
