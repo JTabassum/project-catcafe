@@ -1,9 +1,10 @@
+
 import tkinter as tk
 from tkinter import ttk
 
-def create(root, next):
+def create(root, next, open_generator):
     root.title("Choose Your Character!")
-    root.geometry("280x343")
+    root.geometry("300x400")
 
     label = tk.Label(
         root,
@@ -27,6 +28,21 @@ def create(root, next):
             name = ttk.Entry(root, width=25)
             name.grid(row=2, column=0, columnspan=3, pady=10)
 
+            def use_generator():
+                label.grid_remove()
+                name.grid_remove()
+                enter.grid_remove()
+                random.grid_remove()
+
+                open_generator(animal)
+
+            random = tk.Button(
+                root,
+                text="Generator",
+                command=use_generator
+            )
+            random.grid(row=4, column=1, pady=20)
+
             def submit_name():
                 character_name = name.get().strip()
 
@@ -34,6 +50,7 @@ def create(root, next):
                     label.grid_remove()
                     name.grid_remove()
                     enter.grid_remove()
+                    random.grid_remove()
 
                     next(animal, character_name)
 
@@ -43,7 +60,9 @@ def create(root, next):
         def go_back():
             y.grid_remove()
             n.grid_remove()
+
             label.config(text="Choose your character:")
+
             cal_button.grid()
             sia_button.grid()
             gin_button.grid()
@@ -54,12 +73,24 @@ def create(root, next):
         y.grid(row=3, column=0)
         n.grid(row=3, column=1)
 
-    cal_button = tk.Button(root, text="Calico",command=lambda: choose_animal("Calico"))
-    sia_button = tk.Button(root, text="Siamese",command=lambda: choose_animal("Siamese"))
-    gin_button = tk.Button(root, text="Ginger",command=lambda: choose_animal("Ginger"))
-    enter = tk.Button(root, text="Enter")
-    label.grid(row=0, column=0, columnspan=3, padx=10, pady=10)
+    cal_button = tk.Button(
+        root, text="Calico",
+        command=lambda: choose_animal("Calico")
+    )
 
+    sia_button = tk.Button(
+        root, text="Siamese",
+        command=lambda: choose_animal("Siamese")
+    )
+
+    gin_button = tk.Button(
+        root, text="Tabby",
+        command=lambda: choose_animal("Tabby")
+    )
+
+    enter = tk.Button(root, text="Enter")
+
+    label.grid(row=0, column=0, columnspan=3, padx=10, pady=10)
     cal_button.grid(row=2, column=0, pady=20)
     sia_button.grid(row=2, column=1, pady=20)
     gin_button.grid(row=2, column=2, pady=20)

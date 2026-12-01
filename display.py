@@ -2,7 +2,7 @@ import tkinter as tk
 
 def display(root, animal, character_name, outfit):
     root.title("Say Hi!")
-    root.geometry("280x343")
+    root.geometry("300x400")
     
     top = outfit.split(" and ", 1)[0]
     image_files = {

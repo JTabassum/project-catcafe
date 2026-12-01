@@ -76,4 +76,4 @@ def clothes(root, show_outfit, animal, top="Hoodie"):
     left_button.grid(row=2, column=0)
     right_button.grid(row=2, column=2)
 
-
+    done_button.grid(row=3, column=2, pady=10) 
