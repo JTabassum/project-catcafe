@@ -22,7 +22,7 @@ prototype pieces for the game.
 
 ## Running it
 
-From the repository directory, run: game.py to play the final game
+From the repository directory, run: play.py to play the final game
 
 ## Design
 
@@ -42,6 +42,8 @@ small, so this is fast enough for an interactive terminal game.
 
 The Tkinter GUI and terminal entry point are not yet a completed unified
 networked server/client application.
+
+the final game with all merged code is called play.py and is available to play. 
 
 ## Required Files
 
